@@ -20,7 +20,7 @@ repos:
     alias: ec
 # Format shell scripts according to .editorconfig rules
 - repo: https://github.com/scop/pre-commit-shfmt
-  rev: v3.14.1-1
+  rev: v3.15.0-1
   hooks:
   - id: shfmt
 # Static analysis for Bash / shell script bugs and style warnings
