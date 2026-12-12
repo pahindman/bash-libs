@@ -25,13 +25,18 @@
 # Example usage:
 #     #!/bin/bash
 #
-#     source spinner.bash
+#     source "$BASH_LIB_DIR/spinner.bash"
 #     automatic_spinner::start_at_cursor "Processing..."
 #     # Your long-running command here
 #     spinner::stop "done"
 
-spinner_internal__SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
-source "${spinner_internal__SOURCE_DIR}/terminal.bash"
+if [ ! -d "${BASH_LIB_DIR-}" ]; then
+	printf '%s\n' "Invalid or missing BASH_LIB_DIR: '${BASH_LIB_DIR-}'" >&2
+	return 1
+fi
+
+source "${BASH_LIB_DIR}/terminal.bash" || return 1
+source "${BASH_LIB_DIR}/trap.bash" || return 1
 
 ### Public API ###
 
@@ -149,8 +154,6 @@ spinner_internal::tell_spinner_to_quit() {
 	fi
 }
 
-source "${spinner_internal__SOURCE_DIR}/trap.bash"
-unset spinner_internal__SOURCE_DIR
 automatic_spinner::internal::print_in_margin() {
 	local message=$1
 	local sleep_time=$2

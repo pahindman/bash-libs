@@ -17,7 +17,7 @@
 # Example usage:
 #     #!/bin/bash
 #
-#     source progress_bar.bash
+#     source "$BASH_LIB_DIR/progress_bar.bash"
 #
 #     progress_bar::start
 #     for i in {1..100}; do
@@ -25,6 +25,14 @@
 #         progress_bar::update -c "stuff " -n "$i" -t 100
 #     done
 #     progress_bar::stop
+
+if [ ! -d "${BASH_LIB_DIR-}" ]; then
+	printf '%s\n' "Invalid or missing BASH_LIB_DIR: '${BASH_LIB_DIR-}'" >&2
+	return 1
+fi
+
+source "${BASH_LIB_DIR}/terminal.bash" || return 1
+source "${BASH_LIB_DIR}/trap.bash" || return 1
 
 ### Public API ###
 
@@ -47,11 +55,6 @@ progress_bar::stop() {
 }
 
 ### Private internals ###
-
-progress_bar_internal__SOURCE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
-source "${progress_bar_internal__SOURCE_DIR}/terminal.bash"
-source "${progress_bar_internal__SOURCE_DIR}/trap.bash"
-unset progress_bar_internal__SOURCE_DIR
 
 progress_bar_internal::generate_progress_bar_string() {
 	local bar_char='#'
