@@ -20,7 +20,7 @@
 #         # do resize stuff
 #     }
 #
-#     source trap.bash
+#     source "$BASH_LIB_DIR/trap.bash"
 #     trap::append_handler_for_signal handle_terminal_resize SIGWINCH
 #
 #     # Main script logic

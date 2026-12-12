@@ -16,7 +16,7 @@
 # Example usage:
 #     #!/bin/bash
 #
-#     source terminal.bash
+#     source "$BASH_LIB_DIR/terminal.bash"
 #
 #     terminal::bottom_margin::reserve 2 $LINES
 #     terminal::bottom_margin::replace_line 1 $LINES "Some status message"
