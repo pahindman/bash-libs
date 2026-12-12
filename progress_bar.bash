@@ -44,7 +44,9 @@ progress_bar::start() {
 }
 
 progress_bar::update() {
-	terminal::bottom_margin::replace_line 1 "$LINES" "$(progress_bar_internal::generate_progress_bar_string "$@")" || return $?
+	local progress_bar_string
+	progress_bar_string=$(progress_bar_internal::generate_progress_bar_string "$@") || return $?
+	terminal::bottom_margin::replace_line 1 "$LINES" "$progress_bar_string"
 }
 
 progress_bar::stop() {
@@ -64,15 +66,19 @@ progress_bar_internal::generate_progress_bar_string() {
 	local total
 
 	local OPTARG OPTIND opt
-	while getopts 'b:c:e:n:t:' opt; do
+	while getopts ':b:c:e:n:t:' opt; do
 		case "$opt" in
 		b) bar_char=$OPTARG ;;
 		c) caption=$OPTARG ;;
 		e) empty_char=$OPTARG ;;
 		n) num=$OPTARG ;;
 		t) total=$OPTARG ;;
-		*)
-			echo "bad option: $opt" >&2
+		\?)
+			echo "bad option: $OPTARG" >&2
+			return 1
+			;;
+		:)
+			echo "missing argument for '$OPTARG'" >&2
 			return 1
 			;;
 		esac

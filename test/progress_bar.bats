@@ -32,11 +32,128 @@ do_work_with_margin_progress_bar() {
 	progress_bar::stop
 }
 
+bad_option_to_update() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -x -c "work done " -n "1" -t "10" >&2
+}
+
+missing_arg_to_update() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "1" -t "10" -b >&2
+}
+
+missing_num_arg_to_update() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -t "10" >&2
+}
+
+missing_total_arg_to_update() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "1" >&2
+}
+
+invalid_num_arg_to_update() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "hi" -t "10" >&2
+}
+
+invalid_total_arg_to_update() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "1" -t "hi" >&2
+}
+
+num_larger_than_total() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "11" -t "10" >&2
+}
+
+zero_total() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "10" -t "0" >&2
+}
+
+num_is_negative() {
+	source "$BASH_LIB_DIR/progress_bar.bash"
+	progress_bar::start
+	progress_bar::update -c "work done " -n "-1" -t "10" >&2
+}
+
 # bats file_tags=progress_bar,terminal,trap
 
 @test "progress bar in margin runs without error" {
 	run do_work_with_margin_progress_bar
 	assert_success
+}
+
+@test "error if bad option to progress bar update" {
+	run --separate-stderr bad_option_to_update
+	assert_stderr --partial "bad option: x"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if missing argument to progress bar update" {
+	run --separate-stderr missing_arg_to_update
+	assert_stderr --partial "missing argument for 'b'"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if missing num arg to progress bar update" {
+	run --separate-stderr missing_num_arg_to_update
+	assert_stderr --partial "missing num argument"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if missing total arg to progress bar update" {
+	run --separate-stderr missing_total_arg_to_update
+	assert_stderr --partial "missing total argument"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if invalid num arg to progress bar update" {
+	run --separate-stderr invalid_num_arg_to_update
+	assert_stderr --partial "invalid num argument"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if invalid total arg to progress bar update" {
+	run --separate-stderr invalid_total_arg_to_update
+	assert_stderr --partial "invalid total argument"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if total arg to progress bar update is zero" {
+	run --separate-stderr zero_total
+	assert_stderr --partial "total argument must be greater than 0"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if num arg to progress bar update is negative" {
+	run --separate-stderr num_is_negative
+	assert_stderr --partial "num argument must be greater than or equal to 0"
+	refute_stderr --partial "work done"
+	assert_failure
+}
+
+@test "error if num arg larger than total arg to progress bar update" {
+	run --separate-stderr num_larger_than_total
+	assert_stderr --partial "num argument must be less than or equal to total"
+	refute_stderr --partial "work done"
+	assert_failure
 }
 
 @test "progress bar in margin prints caption" {
