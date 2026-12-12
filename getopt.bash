@@ -45,22 +45,29 @@ if [ $? -ne 4 ]; then
 	exit 1
 fi
 
-getopt_internal__SHORTOPTS="$1"
-getopt_internal__LONGOPTS="$2"
-getopt_internal__PROGNAME="$3"
-shift 3
+getopt_internal::main() {
+	local shortopts="$1"
+	local longopts="$2"
+	local progname="$3"
+	shift 3
 
-# -temporarily store output to be able to check for errors
-# -use '--options' to activate quoting/enhanced mode
-# -pass arguments via '-- "$@"' to separate them correctly
-# -if getopt fails, it writes to stderr
-getopt_internal__OUTPUT=$(getopt -o "$getopt_internal__SHORTOPTS" -l "$getopt_internal__LONGOPTS" -n "$getopt_internal__PROGNAME" -- "$@") || exit 2
+	# -temporarily store output to be able to check for errors
+	# -use '--options' to activate quoting/enhanced mode
+	# -pass arguments via '-- "$@"' to separate them correctly
+	# -if getopt fails, it writes to stderr
+	local getopt_output
+	getopt_output=$(getopt -o "$shortopts" -l "$longopts" -n "$progname" -- "$@") || return 2
+	printf "%s\n" "$getopt_output"
+}
+
+getopt_internal__OUTPUT=$(getopt_internal::main "$@") || {
+	unset -f getopt_internal::main
+	return 2
+}
 
 # read getopt’s output this way to handle the quoting right, and re-set the $@ arguments
 # to be what getopt produced.
 eval set -- "$getopt_internal__OUTPUT"
 
-unset getopt_internal__SHORTOPTS
-unset getopt_internal__LONGOPTS
-unset getopt_internal__PROGNAME
 unset getopt_internal__OUTPUT
+unset -f getopt_internal::main
