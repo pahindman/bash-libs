@@ -6,7 +6,11 @@
 
 A small collection of Bash utility scripts for terminal status indicators and argument
 parsing. The scripts are designed to be sourced from other Bash scripts rather than
-executed directly.
+executed directly. The scripts also use the `BASH_LIB_DIR` environment variable to locate
+the library files, so they can be installed in a non-standard location and still be
+sourced by other scripts.  The `Makefile` included in this repository will install the
+scripts into the `BASH_LIB_DIR`, and if none is defined then it will install them into
+`$HOME/.local/share/bash-libs` and suggest pointing `BASH_LIB_DIR` there.
 
 ## Included libs
 
@@ -80,7 +84,7 @@ without clobbering each other.
 ## Installing the libs
 
 The repository includes a `Makefile` that links each top-level `*.bash` helper into
-`$HOME/.local/bin` by default:
+`$BASH_LIB_DIR` (or `$HOME/.local/share/bash-libs` by default):
 
 ```bash
 make install
@@ -126,5 +130,5 @@ bats test --print-output-on-failure
 
 - `*.bash` — sourceable Bash helper libraries
 - `test/*.bats` — Bats coverage for the helper APIs
-- `Makefile` — install/uninstall libs into a `bin` directory
+- `Makefile` — install/uninstall libs into $BASH_LIB_DIR
 - `.github/workflows/ci.yml` — CI test workflow

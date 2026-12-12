@@ -1,6 +1,7 @@
 # Default install directory
 PREFIX ?= $(HOME)/.local
 SHARE_DIR := $(PREFIX)/share/bash-libs
+BASH_LIB_DIR ?= $(SHARE_DIR)
 REPO_DIR := $(shell pwd)
 
 # Use symlinks unless the user specifies otherwise
@@ -8,7 +9,7 @@ USE_SYMLINKS ?= 1
 
 # Find all *.bash files at the base of the repo
 SCRIPTS := $(wildcard *.bash)
-INSTALLED_SCRIPTS := $(addprefix $(SHARE_DIR)/, $(SCRIPTS))
+INSTALLED_SCRIPTS := $(addprefix $(BASH_LIB_DIR)/, $(SCRIPTS))
 
 #### INSTALL TARGETS ####
 ifeq ($(USE_SYMLINKS),1)
@@ -22,13 +23,16 @@ endif
 install: install-scripts
 
 install-scripts: $(INSTALLED_SCRIPTS)
-	@echo "Installation complete.  Set BASH_LIB_DIR=$(SHARE_DIR) in your environment."
+	@echo "Installed into $(BASH_LIB_DIR)."
+ifeq ($(filter environment,$(origin BASH_LIB_DIR)),)
+	@echo "Set BASH_LIB_DIR=$(BASH_LIB_DIR) in your environment."
+endif
 
-$(SHARE_DIR)/%.bash: %.bash | $(SHARE_DIR)
+$(BASH_LIB_DIR)/%.bash: %.bash | $(BASH_LIB_DIR)
 	@$(INSTALL_CMD)
 
-$(SHARE_DIR):
-	@mkdir -p $(SHARE_DIR)
+$(BASH_LIB_DIR):
+	@mkdir -p $(BASH_LIB_DIR)
 
 #### UNINSTALL TARGETS ####
 .PHONY: uninstall uninstall-scripts
@@ -38,7 +42,7 @@ uninstall: uninstall-scripts
 # Uninstall scripts only if they are symlinks pointing to the repo
 uninstall-scripts:
 	@for script in $(SCRIPTS); do \
-		installed_script="$(SHARE_DIR)/$$script"; \
+		installed_script="$(BASH_LIB_DIR)/$$script"; \
 		if [ "$(USE_SYMLINKS)" -eq 1 ]; then \
 			if [ -L "$$installed_script" ]; then \
 				link_target=$$(readlink "$$installed_script"); \
