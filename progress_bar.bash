@@ -1,4 +1,4 @@
-#!/bin/bash
+# shellcheck shell=bash
 # This file implements a progress bar to show progress during long-running operations.
 # It can be sourced in other scripts and used to provide a visual indication of progress.
 # - Call progress_bar::start to initialize the progress bar.

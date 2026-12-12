@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # This script is a small wrapper around the 'getopt' tool and is designed to be sourced by
 # other scripts rather than executed directly. To use it from your own script, source it
 # with the short options, long options, program name, and program arguments as arguments

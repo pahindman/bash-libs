@@ -1,4 +1,4 @@
-#!/bin/bash
+# shellcheck shell=bash
 # This script implements helpers for managing simple, but specialized, output on a
 # terminal, which can be used to implement a progress bar or other status display. It is
 # designed to be sourced by other scripts, which can use the margin to provide a visual

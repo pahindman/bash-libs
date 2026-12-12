@@ -1,4 +1,4 @@
-#!/bin/bash
+# shellcheck shell=bash
 # This file implements simple spinners to show progress during long-running operations.
 # It can be sourced in other scripts to provide a visual indication of progress.
 # - There are two types: automatic_spinner and manual spinner.
