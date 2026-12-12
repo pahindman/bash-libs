@@ -41,7 +41,7 @@
 # ignore errexit with `&& true`
 getopt --test >/dev/null 2>&1 && true
 if [ $? -ne 4 ]; then
-	echo "This script requires 'getopt', but couldn't find it."
+	echo "This script requires 'getopt', but couldn't find it." >&2
 	return 1
 fi
 
