@@ -1,4 +1,4 @@
-#!/bin/bash
+# shellcheck shell=bash
 # This file implements functions for adding and removing trap handlers and is intended to
 # be sourced by other scripts that need to manage trap handlers. This is particularly
 # useful for scripts that need to perform cleanup actions on EXIT or handle terminal
