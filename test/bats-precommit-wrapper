@@ -2,11 +2,13 @@
 
 declare -A test_tags
 test_tags["lib/getopt.bash"]="--filter-tags getopt"
+test_tags["lib/package_manager.bash"]="--filter-tags package_manager"
 test_tags["lib/progress_bar.bash"]="--filter-tags progress_bar"
 test_tags["lib/spinner.bash"]="--filter-tags spinner"
 test_tags["lib/terminal.bash"]="--filter-tags terminal"
 test_tags["lib/trap.bash"]="--filter-tags trap"
 test_tags["test/getopt.bats"]="--filter-tags getopt"
+test_tags["test/package_manager.bats"]="--filter-tags package_manager"
 test_tags["test/progress_bar.bats"]="--filter-tags progress_bar"
 test_tags["test/spinner.bats"]="--filter-tags spinner"
 test_tags["test/terminal.bats"]="--filter-tags terminal"
