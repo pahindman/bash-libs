@@ -122,3 +122,16 @@ teardown() {
 	refute_output --partial 'printf "%s" "[^a-z]*.txt"'
 	assert_output --partial "second_test_handler"
 }
+
+@test "appending and removing handler with single quotes works" {
+	# shellcheck source=lib/trap.bash
+	source "$BASH_LIB_DIR/trap.bash"
+	trap::append_handler_for_signal "printf '%s' 'hello'" EXIT
+	trap::append_handler_for_signal second_test_handler EXIT
+	run trap_internal::get_handler_for_signal EXIT
+	assert_output --partial "printf '%s' 'hello';second_test_handler"
+	trap::remove_handler_for_signal "printf '%s' 'hello'" EXIT
+	run trap_internal::get_handler_for_signal EXIT
+	refute_output --partial "printf '%s' 'hello'"
+	assert_output --partial "second_test_handler"
+}
