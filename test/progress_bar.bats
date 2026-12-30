@@ -6,7 +6,7 @@ setup() {
 
 	LINES=24
 	COLUMNS=80
-	BASH_LIB_DIR="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." >/dev/null 2>&1 && pwd)"
+	BASH_LIB_DIR="$(cd "$(dirname "$BATS_TEST_FILENAME")/../lib" >/dev/null 2>&1 && pwd)"
 }
 
 teardown() {
@@ -26,6 +26,7 @@ do_work() {
 }
 
 do_work_with_margin_progress_bar() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	do_work
@@ -33,54 +34,63 @@ do_work_with_margin_progress_bar() {
 }
 
 bad_option_to_update() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -x -c "work done " -n "1" -t "10" >&2
 }
 
 missing_arg_to_update() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "1" -t "10" -b >&2
 }
 
 missing_num_arg_to_update() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -t "10" >&2
 }
 
 missing_total_arg_to_update() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "1" >&2
 }
 
 invalid_num_arg_to_update() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "hi" -t "10" >&2
 }
 
 invalid_total_arg_to_update() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "1" -t "hi" >&2
 }
 
 num_larger_than_total() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "11" -t "10" >&2
 }
 
 zero_total() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "10" -t "0" >&2
 }
 
 num_is_negative() {
+	# shellcheck source=lib/progress_bar.bash
 	source "$BASH_LIB_DIR/progress_bar.bash"
 	progress_bar::start
 	progress_bar::update -c "work done " -n "-1" -t "10" >&2

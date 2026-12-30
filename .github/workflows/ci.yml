@@ -16,7 +16,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y shellcheck
 
       - name: Run shellcheck
-        run: shellcheck --shell=bash *.bash test/*bats* test/use_* test/*.sh
+        run: shellcheck --shell=bash lib/*.bash test/*bats* test/use_* test/*.sh
 
       - name: Setup Bats
         uses: bats-core/bats-action@4.0.0

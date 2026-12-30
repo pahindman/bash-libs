@@ -35,7 +35,9 @@ if [ ! -d "${BASH_LIB_DIR-}" ]; then
 	return 1
 fi
 
+# shellcheck source=lib/terminal.bash
 source "${BASH_LIB_DIR}/terminal.bash" || return 1
+# shellcheck source=lib/trap.bash
 source "${BASH_LIB_DIR}/trap.bash" || return 1
 
 ### Public API ###

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+# shellcheck source=lib/getopt.bash
 source "$BASH_LIB_DIR/getopt.bash" "ho:" "help,opt:" "$0" "$@"
 
 while true; do

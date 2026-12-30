@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
+# shellcheck source=lib/terminal.bash
 source "$BASH_LIB_DIR/terminal.bash"
+# shellcheck source=lib/trap.bash
 source "$BASH_LIB_DIR/trap.bash"
 
 # If no margin size was provided, default to 5
