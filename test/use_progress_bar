@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+# shellcheck source=lib/progress_bar.bash
 source "$BASH_LIB_DIR/progress_bar.bash"
 
 do-work() {

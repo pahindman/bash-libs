@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 
+# shellcheck source=lib/spinner.bash
 source "$BASH_LIB_DIR/spinner.bash"
 
 tick_time=0.1

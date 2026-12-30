@@ -7,7 +7,7 @@ setup() {
 	export LINES=24
 	export COLUMNS=80
 	export BASH_LIB_DIR
-	BASH_LIB_DIR="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." >/dev/null 2>&1 && pwd)"
+	BASH_LIB_DIR="$(cd "$(dirname "$BATS_TEST_FILENAME")/../lib" >/dev/null 2>&1 && pwd)"
 }
 
 teardown() {

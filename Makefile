@@ -7,8 +7,8 @@ REPO_DIR := $(shell pwd)
 # Use symlinks unless the user specifies otherwise
 USE_SYMLINKS ?= 1
 
-# Find all *.bash files at the base of the repo
-SCRIPTS := $(wildcard *.bash)
+# Find all *.bash files in the lib dir
+SCRIPTS := $(notdir $(wildcard lib/*.bash))
 INSTALLED_SCRIPTS := $(addprefix $(BASH_LIB_DIR)/, $(SCRIPTS))
 
 #### INSTALL TARGETS ####
@@ -28,7 +28,7 @@ ifeq ($(filter environment,$(origin BASH_LIB_DIR)),)
 	@echo "Set BASH_LIB_DIR=$(BASH_LIB_DIR) in your environment."
 endif
 
-$(BASH_LIB_DIR)/%.bash: %.bash | $(BASH_LIB_DIR)
+$(BASH_LIB_DIR)/%.bash: lib/%.bash | $(BASH_LIB_DIR)
 	@$(INSTALL_CMD)
 
 $(BASH_LIB_DIR):
@@ -46,7 +46,7 @@ uninstall-scripts:
 		if [ "$(USE_SYMLINKS)" -eq 1 ]; then \
 			if [ -L "$$installed_script" ]; then \
 				link_target=$$(readlink "$$installed_script"); \
-				if [ "$$link_target" = "$(REPO_DIR)/$$script" ]; then \
+				if [ "$$link_target" = "$(REPO_DIR)/lib/$$script" ]; then \
 					rm -f "$$installed_script"; \
 					echo "Removed $$installed_script"; \
 				else \

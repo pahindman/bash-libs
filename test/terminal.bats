@@ -7,12 +7,13 @@ setup() {
 	LINES=24
 	COLUMNS=80
 	export BASH_LIB_DIR
-	BASH_LIB_DIR="$(cd "$(dirname "$BATS_TEST_FILENAME")/.." >/dev/null 2>&1 && pwd)"
+	BASH_LIB_DIR="$(cd "$(dirname "$BATS_TEST_FILENAME")/../lib" >/dev/null 2>&1 && pwd)"
 }
 
 # bats file_tags=terminal
 
 @test "terminal bottom margin reserve configures the reserved lines and translates line numbers" {
+	# shellcheck source=lib/terminal.bash
 	source "$BASH_LIB_DIR/terminal.bash"
 	terminal::bottom_margin::reserve 2 24 >/dev/null 2>&1
 	assert_equal "$terminal_internal__bottom_margin_size" "2"
