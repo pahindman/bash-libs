@@ -38,6 +38,13 @@ repos:
     additional_dependencies:
     - bats@1.11.0
     files: getopt
+  - id: package_manager-bats-tests
+    name: package_manager Tests
+    entry: test/bats-precommit-wrapper
+    language: node
+    additional_dependencies:
+    - bats@1.11.0
+    files: package_manager
   - id: progress_bar-bats-tests
     name: progress_bar Tests
     entry: test/bats-precommit-wrapper

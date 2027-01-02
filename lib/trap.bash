@@ -76,8 +76,14 @@ trap_internal::get_handler_for_signal() {
 	local signal=$1
 	local handler
 	handler=$(trap -p "$signal")
+	[[ -n $handler ]] || return 0
+	# `trap -p` prints: trap -- '<handler with '\''escaped'\'' quotes>' <signal>
+	# Strip up to and including the first single quote...
 	handler=${handler#*\'}
-	handler=${handler%%\'*}
+	# ... and from the last single quote to the end ...
+	handler=${handler%\'*}
+	# ... then unescape the remaining single quotes.
+	handler=${handler//\'\\\'\'/\'}
 	echo "$handler"
 }
 
